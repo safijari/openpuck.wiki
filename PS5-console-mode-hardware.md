@@ -45,7 +45,7 @@ With nothing powered, put the meter on continuity and probe the **VBUS** pad aga
 
 2. **Cut the trace leaving pin A, in two places.** On the front, the trace runs from the jack down to the `2K2` resistor (R5).
    - **C:** cut it right next to the jack.
-   - **D:** cut it again just above the `2K2` resistor.
+   - **D:** cut it again just below the fork under C, on the branch that runs down to the `2K2` resistor.
 
    For each cut, make two parallel knife scores about 1 mm apart and pick out the copper between them.
 3. **Re-test: jack pin A to VCC must now be silent.** If it still beeps, there's another path. Cut every trace leaving pin A until pin A no longer beeps to VCC. Don't touch the traces around the 12 MHz crystal.
