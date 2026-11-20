@@ -6,7 +6,7 @@
 
 **Why the extra board:** the nRF52840 has one USB controller, it can only act as a USB *device*, and it's already talking to the PS5. The adapter is also a USB device, so it needs a USB *host* to plug into. The MAX3421E provides one.
 
-**Level of effort:** Basic soldering, plus one trace cut with a hobby knife. You'll need a multimeter.
+**Level of effort:** Basic soldering, plus two trace cuts with a hobby knife. You'll need a multimeter.
 
 > [!TIP]
 > **Don't want to cut traces?** Use the **Adafruit USB Host FeatherWing (#5858)** instead. It has its own 5 V booster for the USB-A port, so it needs no modification. Wire SCK/MOSI/MISO as below, its pin **10** (CS) to `024`, 3V to VCC, GND to GND, and its **USB** pin to RAW. Leave its RST unconnected: on that board, RST resets the Feather, not the MAX3421E. The rest of this page covers the cheap blue "USB Host Shield mini" clones, which need the mod.
@@ -41,10 +41,14 @@ With nothing powered, put the meter on continuity and probe the **VBUS** pad aga
 
 1. **Find the jack's VBUS pin.** On the back, the USB-A jack has four small pins. Probe the **VBUS pad (B)** against the outer pin on its side, **jack pin A**. It should beep. The middle two pins are the data lines.
 
-![Front of the shield: VBUS trace leaving the jack](images/ps5-mod-3-cut.jpg)
+![Front of the shield: the two VBUS trace cuts, C and D](images/ps5-mod-3-cut.jpg)
 
-2. **Cut the trace leaving pin A.** On the front, the trace at **C** runs from the jack down past the `2K2` resistor. Make two parallel knife scores about 1 mm apart, right next to the jack, and pick out the copper between them.
-3. **Re-test: jack pin A to VCC must now be silent.** If it still beeps, there's another path. On the board shown, the trace forked right after the cut, with a second branch running from the jack's VBUS pin toward the chip. Cut every trace leaving pin A until pin A no longer beeps to VCC. Don't touch the traces around the 12 MHz crystal.
+2. **Cut the trace leaving pin A, in two places.** On the front, the trace runs from the jack down to the `2K2` resistor (R5).
+   - **C:** cut it right next to the jack.
+   - **D:** cut it again just above the `2K2` resistor.
+
+   For each cut, make two parallel knife scores about 1 mm apart and pick out the copper between them.
+3. **Re-test: jack pin A to VCC must now be silent.** If it still beeps, there's another path. Cut every trace leaving pin A until pin A no longer beeps to VCC. Don't touch the traces around the 12 MHz crystal.
 4. Afterwards the VBUS pad is usually left on the 3.3 V side, or floating. Don't use it.
 
 > [!WARNING]
